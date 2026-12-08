@@ -36,12 +36,14 @@ jobs:
           cache-workspace-crates: "true"
           save-if: "true"
           restore: "false"
+          # The align step runs on its own only off GitHub-hosted runners; here it stands in for one.
+          align-environment: "true"
       - name: Build
         run: |
           echo "CARGO_HOME=$CARGO_HOME -> $(readlink -f "$CARGO_HOME")"
           ls -la /tmp/craft-rust-cache/*/*
           cargo build -v 2>&1 | grep -E '^\s+(Compiling|Fresh|Dirty|Finished)'
-          grep -o '/[^ "]*registry/src/[^/]*/itoa-[^/]*/src/lib.rs' target/debug/deps/*.d | head -2
+          grep -rho '/[^ "]*registry/src/[^/]*/itoa-[^/]*/src/lib.rs' target | sort -u | head -3 || true
   restore:
     needs: save
     runs-on: ubuntu-24.04
@@ -67,7 +69,7 @@ jobs:
           set -euo pipefail
           ls -la /tmp/craft-rust-cache/*/*
           echo "CARGO_HOME=${CARGO_HOME:-unset}"
-          ls target/debug/deps | head -20
+          du -sh target || true
           cargo build -v 2>&1 | tee /tmp/b.log | grep -E '^\s+(Compiling|Fresh|Dirty|Finished)'
           if grep -E '^\s+Compiling (itoa|ryu) ' /tmp/b.log; then echo "::error::a dependency rebuilt"; exit 1; fi
           grep -qE '^\s+Fresh itoa ' /tmp/b.log
