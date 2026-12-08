@@ -1,0 +1,73 @@
+# TRIAL for #506, not for merge: a leg that looks like a cluster runner (runner-provided cargo
+# home) saves the rolling entry through the shared cache paths; a plain GitHub-hosted leg restores
+# it and Cargo keeps the dependencies fresh.
+name: trial 506 shared cache paths
+on:
+  push:
+    branches: [trial/506-shared-cache-paths]
+permissions:
+  contents: read
+jobs:
+  save:
+    runs-on: ubuntu-24.04
+    env:
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Cluster-like runner and a small workspace
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /cache/cargo && sudo chown "$(id -u):$(id -g)" /cache/cargo
+          cp -a "$HOME/.cargo/bin" /cache/cargo/ 2>/dev/null || true
+          mv "$HOME/.cargo" "$HOME/.cargo-hosted"
+          echo "PATH=$HOME/.cargo-hosted/bin:$PATH" >> "$GITHUB_ENV"
+          echo "CARGO_HOME=/cache/cargo" >> "$GITHUB_ENV"
+          echo "CRAFT_RUNNER_CARGO_HOME=/cache/cargo" >> "$GITHUB_ENV"
+          echo "RUSTUP_HOME=$HOME/.rustup" >> "$GITHUB_ENV"
+          printf '[workspace]\nmembers = ["app"]\nresolver = "2"\n' > Cargo.toml
+          mkdir -p app/src
+          printf '[package]\nname = "app"\nversion = "0.1.0"\nedition = "2021"\n[dependencies]\nitoa = "=1.0.15"\nryu = "=1.0.20"\n' > app/Cargo.toml
+          printf 'pub fn f(x: u64) -> String { itoa::Buffer::new().format(x).to_string() }\n' > app/src/lib.rs
+      - uses: ./actions/rust-cache
+        with:
+          job: trial
+          cache-workspace-crates: "true"
+          save-if: "true"
+          restore: "false"
+      - name: Build
+        run: |
+          echo "CARGO_HOME=$CARGO_HOME -> $(readlink -f "$CARGO_HOME")"
+          ls -la /tmp/craft-rust-cache/*/*
+          cargo build -v 2>&1 | grep -E '^\s+(Compiling|Fresh|Dirty|Finished)'
+          grep -o '/[^ "]*registry/src/[^/]*/itoa-[^/]*/src/lib.rs' target/debug/deps/*.d | head -2
+  restore:
+    needs: save
+    runs-on: ubuntu-24.04
+    env:
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The same small workspace
+        run: |
+          set -euo pipefail
+          printf '[workspace]\nmembers = ["app"]\nresolver = "2"\n' > Cargo.toml
+          mkdir -p app/src
+          printf '[package]\nname = "app"\nversion = "0.1.0"\nedition = "2021"\n[dependencies]\nitoa = "=1.0.15"\nryu = "=1.0.20"\n' > app/Cargo.toml
+          printf 'pub fn f(x: u64) -> String { itoa::Buffer::new().format(x).to_string() }\n' > app/src/lib.rs
+      - uses: ./actions/rust-cache
+        with:
+          job: trial
+          cache-workspace-crates: "true"
+      - name: Build
+        run: |
+          set -euo pipefail
+          ls -la /tmp/craft-rust-cache/*/*
+          echo "CARGO_HOME=${CARGO_HOME:-unset}"
+          ls target/debug/deps | head -20
+          cargo build -v 2>&1 | tee /tmp/b.log | grep -E '^\s+(Compiling|Fresh|Dirty|Finished)'
+          if grep -E '^\s+Compiling (itoa|ryu) ' /tmp/b.log; then echo "::error::a dependency rebuilt"; exit 1; fi
+          grep -qE '^\s+Fresh itoa ' /tmp/b.log
