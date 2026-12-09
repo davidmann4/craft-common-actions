@@ -329,7 +329,7 @@ jobs:
           egress-policy: audit
       - name: Wait for the turn
         id: turn
-        uses: storytold/craft-common-actions/actions/main-ci-turn@main
+        uses: davidmann4/craft-common-actions/actions/main-ci-turn@test/527-e2e
         with:
           interval-minutes: ${{ inputs.main-ci-interval-minutes }}
       - name: Start main CI
@@ -382,7 +382,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - id: select
         if: (inputs.select-os != '' && inputs.select-os != '[]') || inputs.select-tests
-        uses: storytold/craft-common-actions/actions/select-platforms@main
+        uses: davidmann4/craft-common-actions/actions/select-platforms@test/527-e2e
         with:
           os: ${{ inputs.os }}
           # An empty select-os, like [], selects no platform legs.
@@ -628,7 +628,7 @@ jobs:
       # Default-branch writes remain the default. Maintainers can explicitly opt manual branch runs
       # into branch-scoped writes; pull-request runs never save a cache.
       - name: Setup
-        uses: storytold/craft-common-actions/actions/gate-setup@main
+        uses: davidmann4/craft-common-actions/actions/gate-setup@test/527-e2e
         with:
           craft-fonts-ref: ${{ inputs.craft-fonts-ref }}
           require-craft-fonts: ${{ inputs.require-craft-fonts }}
@@ -691,7 +691,7 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Build the test archive
-        uses: storytold/craft-common-actions/actions/gate-run@main
+        uses: davidmann4/craft-common-actions/actions/gate-run@test/527-e2e
         with:
           command: ${{ inputs.archive-command }}
           timeout-minutes: ${{ inputs.gate-timeout-minutes }}
@@ -699,7 +699,7 @@ jobs:
       # The marker is saved with the cache entry in rust-cache's post step.
       - name: Record the cache commit
         if: inputs.cache-workspace-crates
-        uses: storytold/craft-common-actions/actions/restore-mtimes@main
+        uses: davidmann4/craft-common-actions/actions/restore-mtimes@test/527-e2e
         with:
           mode: record
 
@@ -834,7 +834,7 @@ jobs:
 
       - name: After the archive
         if: inputs.after-archive-command != ''
-        uses: storytold/craft-common-actions/actions/gate-run@main
+        uses: davidmann4/craft-common-actions/actions/gate-run@test/527-e2e
         with:
           command: ${{ inputs.after-archive-command }}
           timeout-minutes: ${{ inputs.gate-timeout-minutes }}
@@ -846,7 +846,7 @@ jobs:
       - name: Trim the cache entry to this build
         if: env.CRAFT_CACHE_UNITS != ''
         continue-on-error: true
-        uses: storytold/craft-common-actions/actions/cache-trim@main
+        uses: davidmann4/craft-common-actions/actions/cache-trim@test/527-e2e
         with:
           max-size: ${{ inputs.cache-max-size }}
           drop-executables: ${{ inputs.cache-drop-executables }}
@@ -896,13 +896,13 @@ jobs:
 
       - name: Unreached Rust files
         if: ${{ runner.os == 'Linux' && inputs.unreached-rs-mode != 'off' }}
-        uses: storytold/craft-common-actions/actions/unreached-rs@main
+        uses: davidmann4/craft-common-actions/actions/unreached-rs@test/527-e2e
         with:
           mode: ${{ inputs.unreached-rs-mode }}
           allow: ${{ inputs.unreached-rs-allow }}
 
       - name: Setup
-        uses: storytold/craft-common-actions/actions/gate-setup@main
+        uses: davidmann4/craft-common-actions/actions/gate-setup@test/527-e2e
         with:
           craft-fonts-ref: ${{ inputs.craft-fonts-ref }}
           require-craft-fonts: ${{ inputs.require-craft-fonts }}
@@ -925,7 +925,7 @@ jobs:
           caller-setup: "false"
 
       - name: Gate
-        uses: storytold/craft-common-actions/actions/gate-run@main
+        uses: davidmann4/craft-common-actions/actions/gate-run@test/527-e2e
         with:
           command: ${{ inputs.lint-command }}
           timeout-minutes: ${{ inputs.gate-timeout-minutes }}
@@ -976,7 +976,7 @@ jobs:
       # there is one), so the shards do not race each other for it. Shards that run the build
       # job's archive build nothing and restore no cache.
       - name: Setup
-        uses: storytold/craft-common-actions/actions/gate-setup@main
+        uses: davidmann4/craft-common-actions/actions/gate-setup@test/527-e2e
         with:
           craft-fonts-ref: ${{ inputs.craft-fonts-ref }}
           require-craft-fonts: ${{ inputs.require-craft-fonts }}
@@ -1038,7 +1038,7 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Gate
-        uses: storytold/craft-common-actions/actions/gate-run@main
+        uses: davidmann4/craft-common-actions/actions/gate-run@test/527-e2e
         with:
           command: >-
             ${{ matrix.part == 'warm' && inputs.warm-command
@@ -1049,7 +1049,7 @@ jobs:
       # The marker is saved with the cache entry in rust-cache's post step, where the leg saves.
       - name: Record the cache commit
         if: inputs.cache-workspace-crates && !(matrix.part == 'shard' && inputs.archive-command != '')
-        uses: storytold/craft-common-actions/actions/restore-mtimes@main
+        uses: davidmann4/craft-common-actions/actions/restore-mtimes@test/527-e2e
         with:
           mode: record
 
@@ -1075,7 +1075,7 @@ jobs:
       - name: Trim the cache entry to this build
         if: env.CRAFT_CACHE_UNITS != ''
         continue-on-error: true
-        uses: storytold/craft-common-actions/actions/cache-trim@main
+        uses: davidmann4/craft-common-actions/actions/cache-trim@test/527-e2e
         with:
           max-size: ${{ inputs.cache-max-size }}
           drop-executables: ${{ inputs.cache-drop-executables }}
@@ -1175,7 +1175,7 @@ jobs:
       - *checkout
 
       - name: Setup
-        uses: storytold/craft-common-actions/actions/gate-setup@main
+        uses: davidmann4/craft-common-actions/actions/gate-setup@test/527-e2e
         with:
           craft-fonts-ref: ${{ inputs.craft-fonts-ref }}
           require-craft-fonts: ${{ inputs.require-craft-fonts }}
@@ -1242,7 +1242,7 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Gate
-        uses: storytold/craft-common-actions/actions/gate-run@main
+        uses: davidmann4/craft-common-actions/actions/gate-run@test/527-e2e
         with:
           command: ${{ inputs.warm-command }}
           timeout-minutes: ${{ inputs.gate-timeout-minutes }}
@@ -1460,7 +1460,7 @@ jobs:
       - *checkout
 
       - name: Setup
-        uses: storytold/craft-common-actions/actions/gate-setup@main
+        uses: davidmann4/craft-common-actions/actions/gate-setup@test/527-e2e
         with:
           craft-fonts-ref: ${{ inputs.craft-fonts-ref }}
           require-craft-fonts: ${{ inputs.require-craft-fonts }}
@@ -1516,7 +1516,7 @@ jobs:
       # between) unpacks nothing and sets skip to true; the job passes and saves nothing.
       - name: Unpack the warm legs' files
         id: unpack
-        uses: storytold/craft-common-actions/actions/warm-merge@main
+        uses: davidmann4/craft-common-actions/actions/warm-merge@test/527-e2e
         with:
           directory: ${{ runner.temp }}/gate-warm-in
           prefix: ${{ steps.warm-names.outputs.prefix }}
@@ -1525,14 +1525,14 @@ jobs:
 
       - name: Record the cache commit
         if: inputs.cache-workspace-crates && steps.unpack.outputs.skip == 'false'
-        uses: storytold/craft-common-actions/actions/restore-mtimes@main
+        uses: davidmann4/craft-common-actions/actions/restore-mtimes@test/527-e2e
         with:
           mode: record
 
       - name: Trim the cache entry to this build
         if: env.CRAFT_CACHE_UNITS != '' && steps.unpack.outputs.skip == 'false'
         continue-on-error: true
-        uses: storytold/craft-common-actions/actions/cache-trim@main
+        uses: davidmann4/craft-common-actions/actions/cache-trim@test/527-e2e
         with:
           max-size: ${{ inputs.cache-max-size }}
           drop-executables: ${{ inputs.cache-drop-executables }}
@@ -1562,7 +1562,7 @@ jobs:
     steps: &cache-replace-steps
       - *harden-runner
       - name: Delete the replaced rolling entries
-        uses: storytold/craft-common-actions/actions/cache-prune@main
+        uses: davidmann4/craft-common-actions/actions/cache-prune@test/527-e2e
         continue-on-error: true
         with:
           ref: ${{ github.ref }}

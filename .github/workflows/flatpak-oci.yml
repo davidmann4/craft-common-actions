@@ -55,7 +55,7 @@ jobs:
           path: dist/linux
 
       - name: Configure apt mirrors
-        uses: storytold/craft-common-actions/actions/configure-apt-mirrors@main
+        uses: davidmann4/craft-common-actions/actions/configure-apt-mirrors@test/527-e2e
 
       - name: Install Flatpak and Skopeo
         run: |

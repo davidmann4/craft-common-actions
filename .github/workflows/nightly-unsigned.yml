@@ -237,12 +237,12 @@ jobs:
           if ((git -C .nightly-tools rev-parse HEAD) -cne $env:DEFINING_SHA) { throw 'tooling checkout differs' }
           python -I -B .nightly-tools/scripts/nightly_release_entry.py main-plan --platform windows-x86_64 --output .unsigned-plan
           if ($LASTEXITCODE -ne 0) { throw 'unsigned producer identity refused' }
-      - uses: storytold/craft-common-actions/actions/checkout-craft-fonts@main
+      - uses: davidmann4/craft-common-actions/actions/checkout-craft-fonts@test/527-e2e
         with:
           ref: ${{ inputs.craft-fonts-ref }}
-      - uses: storytold/craft-common-actions/actions/checkout-craft-i18n@main
+      - uses: davidmann4/craft-common-actions/actions/checkout-craft-i18n@test/527-e2e
       - id: rust
-        uses: storytold/craft-common-actions/actions/rust-channel@main
+        uses: davidmann4/craft-common-actions/actions/rust-channel@test/527-e2e
         with:
           targets: x86_64-pc-windows-msvc
       - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
@@ -412,12 +412,12 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(uname -m)" = arm64
           python3 -I -B .nightly-tools/scripts/nightly_release_entry.py main-plan --platform macos-aarch64 --output .unsigned-plan
-      - uses: storytold/craft-common-actions/actions/checkout-craft-fonts@main
+      - uses: davidmann4/craft-common-actions/actions/checkout-craft-fonts@test/527-e2e
         with:
           ref: ${{ inputs.craft-fonts-ref }}
-      - uses: storytold/craft-common-actions/actions/checkout-craft-i18n@main
+      - uses: davidmann4/craft-common-actions/actions/checkout-craft-i18n@test/527-e2e
       - id: rust
-        uses: storytold/craft-common-actions/actions/rust-channel@main
+        uses: davidmann4/craft-common-actions/actions/rust-channel@test/527-e2e
         with:
           targets: aarch64-apple-darwin
       - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
@@ -590,16 +590,16 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(uname -m)" = x86_64
           python3 -I -B .nightly-tools/scripts/nightly_release_entry.py main-plan --platform linux-x86_64 --output .unsigned-plan
-      - uses: storytold/craft-common-actions/actions/checkout-craft-fonts@main
+      - uses: davidmann4/craft-common-actions/actions/checkout-craft-fonts@test/527-e2e
         with:
           ref: ${{ inputs.craft-fonts-ref }}
-      - uses: storytold/craft-common-actions/actions/checkout-craft-i18n@main
-      - uses: storytold/craft-common-actions/actions/install-linux-deps@main
+      - uses: davidmann4/craft-common-actions/actions/checkout-craft-i18n@test/527-e2e
+      - uses: davidmann4/craft-common-actions/actions/install-linux-deps@test/527-e2e
         with:
           deb-arch: amd64
           nfpm-version: 2.47.0
       - id: rust
-        uses: storytold/craft-common-actions/actions/rust-channel@main
+        uses: davidmann4/craft-common-actions/actions/rust-channel@test/527-e2e
         with:
           targets: x86_64-unknown-linux-gnu
       - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
@@ -773,21 +773,21 @@ jobs:
           APP_NAME: ${{ inputs.app-name }}
         run: python3 -I -B .nightly-tools/scripts/nightly_app.py names --app-name "$APP_NAME" >> "$GITHUB_OUTPUT"
       - name: Export the app's build variables
-        uses: storytold/craft-common-actions/actions/export-app-build-env@main
+        uses: davidmann4/craft-common-actions/actions/export-app-build-env@test/527-e2e
         with:
           app-name: ${{ inputs.app-name }}
           version: ${{ steps.plan.outputs.version }}
           date: ${{ steps.plan.outputs.build-date }}
-      - uses: storytold/craft-common-actions/actions/checkout-craft-fonts@main
+      - uses: davidmann4/craft-common-actions/actions/checkout-craft-fonts@test/527-e2e
         with:
           ref: ${{ inputs.craft-fonts-ref }}
-      - uses: storytold/craft-common-actions/actions/checkout-craft-i18n@main
-      - uses: storytold/craft-common-actions/actions/install-linux-deps@main
+      - uses: davidmann4/craft-common-actions/actions/checkout-craft-i18n@test/527-e2e
+      - uses: davidmann4/craft-common-actions/actions/install-linux-deps@test/527-e2e
         with:
           deb-arch: ${{ matrix.deb }}
           nfpm-version: 2.47.0
       - id: rust
-        uses: storytold/craft-common-actions/actions/rust-channel@main
+        uses: davidmann4/craft-common-actions/actions/rust-channel@test/527-e2e
         with:
           targets: ${{ matrix.target }}
       - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
@@ -1022,13 +1022,13 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python3 -I -B .nightly-tools/scripts/nightly_release_entry.py main-plan --platform linux-x86_64 --output .unsigned-plan
       - name: Export the app's build variables
-        uses: storytold/craft-common-actions/actions/export-app-build-env@main
+        uses: davidmann4/craft-common-actions/actions/export-app-build-env@test/527-e2e
         with:
           app-name: ${{ inputs.app-name }}
           version: ${{ steps.plan.outputs.version }}
           date: ${{ steps.plan.outputs.build-date }}
       - name: Configure apt mirrors
-        uses: storytold/craft-common-actions/actions/configure-apt-mirrors@main
+        uses: davidmann4/craft-common-actions/actions/configure-apt-mirrors@test/527-e2e
       - name: Install flatpak-builder
         run: |
           sudo apt-get update

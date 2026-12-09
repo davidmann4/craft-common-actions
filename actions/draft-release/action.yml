@@ -43,13 +43,13 @@ runs:
 
     - name: Import the Linux signing key
       id: key
-      uses: storytold/craft-common-actions/actions/import-signing-key@main
+      uses: davidmann4/craft-common-actions/actions/import-signing-key@test/527-e2e
       with:
         key: ${{ inputs.signing-key }}
 
     - name: Install the signing tools
       if: steps.key.outputs.enabled == 'true'
-      uses: storytold/craft-common-actions/actions/install-apt-packages@main
+      uses: davidmann4/craft-common-actions/actions/install-apt-packages@test/527-e2e
       with:
         packages: rpm debsigs skopeo binutils
 

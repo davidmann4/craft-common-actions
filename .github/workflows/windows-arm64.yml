@@ -91,9 +91,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Check out craft-i18n
-        uses: storytold/craft-common-actions/actions/checkout-craft-i18n@main
+        uses: davidmann4/craft-common-actions/actions/checkout-craft-i18n@test/527-e2e
       - id: rust
-        uses: storytold/craft-common-actions/actions/rust-channel@main
+        uses: davidmann4/craft-common-actions/actions/rust-channel@test/527-e2e
         with:
           targets: aarch64-pc-windows-msvc
       - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
@@ -109,7 +109,7 @@ jobs:
           key: windows-arm64-package
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Install WiX
-        uses: storytold/craft-common-actions/actions/install-wix@main
+        uses: davidmann4/craft-common-actions/actions/install-wix@test/527-e2e
         with:
           wix-version: ${{ inputs.wix-version }}
       - name: Set up the shared signing script

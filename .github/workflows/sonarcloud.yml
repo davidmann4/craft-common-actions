@@ -272,11 +272,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Check out craft-fonts
-        uses: storytold/craft-common-actions/actions/checkout-craft-fonts@main
+        uses: davidmann4/craft-common-actions/actions/checkout-craft-fonts@test/527-e2e
         with:
           ref: ${{ inputs.fonts-ref }}
       - name: Check out craft-i18n
-        uses: storytold/craft-common-actions/actions/checkout-craft-i18n@main
+        uses: davidmann4/craft-common-actions/actions/checkout-craft-i18n@test/527-e2e
       - name: Require requested craft-fonts
         if: inputs.fonts-ref != ''
         shell: bash
@@ -307,7 +307,7 @@ jobs:
           sudo swapon "$file"
           free -h
       - name: Install Linux build dependencies
-        uses: storytold/craft-common-actions/actions/install-apt-packages@main
+        uses: davidmann4/craft-common-actions/actions/install-apt-packages@test/527-e2e
         with:
           packages: >-
             pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev
@@ -437,11 +437,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Check out craft-fonts
-        uses: storytold/craft-common-actions/actions/checkout-craft-fonts@main
+        uses: davidmann4/craft-common-actions/actions/checkout-craft-fonts@test/527-e2e
         with:
           ref: ${{ inputs.fonts-ref }}
       - name: Check out craft-i18n
-        uses: storytold/craft-common-actions/actions/checkout-craft-i18n@main
+        uses: davidmann4/craft-common-actions/actions/checkout-craft-i18n@test/527-e2e
       - name: Require requested craft-fonts
         if: inputs.fonts-ref != ''
         shell: bash
@@ -458,7 +458,7 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
           df -h . "$RUNNER_TEMP"
       - name: Install Linux build dependencies
-        uses: storytold/craft-common-actions/actions/install-apt-packages@main
+        uses: davidmann4/craft-common-actions/actions/install-apt-packages@test/527-e2e
         with:
           packages: >-
             pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev
@@ -706,13 +706,13 @@ jobs:
           printf 'key=%s\ncpd=%s\n' "$PROJECT_KEY" "$cpd" >>"$GITHUB_OUTPUT"
       - name: Check out craft-fonts
         if: steps.token.outputs.available == 'true' && inputs.shards <= 1
-        uses: storytold/craft-common-actions/actions/checkout-craft-fonts@main
+        uses: davidmann4/craft-common-actions/actions/checkout-craft-fonts@test/527-e2e
         with:
           ref: ${{ inputs.fonts-ref }}
       - name: Check out craft-i18n
         if: steps.token.outputs.available == 'true' && inputs.shards <= 1
         id: i18n
-        uses: storytold/craft-common-actions/actions/checkout-craft-i18n@main
+        uses: davidmann4/craft-common-actions/actions/checkout-craft-i18n@test/527-e2e
       - name: Require requested craft-fonts
         if: inputs.fonts-ref != '' && steps.token.outputs.available == 'true' && inputs.shards <= 1
         shell: bash
@@ -748,7 +748,7 @@ jobs:
           free -h
       - name: Install Linux build dependencies
         if: steps.token.outputs.available == 'true' && hashFiles('Cargo.toml') != '' && inputs.shards <= 1
-        uses: storytold/craft-common-actions/actions/install-apt-packages@main
+        uses: davidmann4/craft-common-actions/actions/install-apt-packages@test/527-e2e
         with:
           packages: >-
             pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev
@@ -907,7 +907,7 @@ jobs:
         if: steps.token.outputs.available == 'true' && hashFiles('Cargo.toml') != '' && hashFiles('lcov.info') != ''
         # A report it cannot read is left unchanged, and the scan still runs to publish diagnostics.
         continue-on-error: true
-        uses: storytold/craft-common-actions/actions/sonar-lcov@main
+        uses: davidmann4/craft-common-actions/actions/sonar-lcov@test/527-e2e
         with:
           path: lcov.info
       - name: Generate Python coverage

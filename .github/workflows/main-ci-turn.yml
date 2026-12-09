@@ -4,7 +4,7 @@ name: "Main CI turn"
 # runners above all), so they wait and skip with it. Call it as a job and gate each job on it:
 #
 #   turn:
-#     uses: storytold/craft-common-actions/.github/workflows/main-ci-turn.yml@main
+#     uses: davidmann4/craft-common-actions/.github/workflows/main-ci-turn.yml@test/527-e2e
 #   my-job:
 #     needs: turn
 #     if: ${{ !cancelled() && needs.turn.result != 'cancelled' && needs.turn.outputs.run != 'false' }}
@@ -57,7 +57,7 @@ jobs:
           egress-policy: audit
       - name: Wait for the turn
         id: turn
-        uses: storytold/craft-common-actions/actions/main-ci-turn@main
+        uses: davidmann4/craft-common-actions/actions/main-ci-turn@test/527-e2e
         with:
           interval-minutes: ${{ inputs.interval-minutes }}
       - name: Start main CI

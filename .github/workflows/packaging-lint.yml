@@ -59,7 +59,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Run packaging lint
-        uses: storytold/craft-common-actions/actions/packaging-lint@main
+        uses: davidmann4/craft-common-actions/actions/packaging-lint@test/527-e2e
         with:
           actionlint-version: ${{ inputs.actionlint-version }}
       - name: App-specific packaging checks

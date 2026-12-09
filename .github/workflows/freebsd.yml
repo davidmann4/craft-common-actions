@@ -122,11 +122,11 @@ jobs:
           persist-credentials: false
       - name: Check out craft-fonts
         if: inputs.craft-fonts-ref != ''
-        uses: storytold/craft-common-actions/actions/checkout-craft-fonts@main
+        uses: davidmann4/craft-common-actions/actions/checkout-craft-fonts@test/527-e2e
         with:
           ref: ${{ inputs.craft-fonts-ref }}
       - name: Check out craft-i18n
-        uses: storytold/craft-common-actions/actions/checkout-craft-i18n@main
+        uses: davidmann4/craft-common-actions/actions/checkout-craft-i18n@test/527-e2e
       # The architecture is interpolated into the guest's shell source below.
       - name: Validate the architecture
         env:
@@ -170,7 +170,7 @@ jobs:
       # The VM action apt-installs QEMU on the host: give it the mirrors outside ubuntu.com, and
       # drop the image's Microsoft source, which this job never installs from.
       - name: Configure apt mirrors
-        uses: storytold/craft-common-actions/actions/configure-apt-mirrors@main
+        uses: davidmann4/craft-common-actions/actions/configure-apt-mirrors@test/527-e2e
       - name: Drop the Microsoft apt source
         run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
       # The VM disk and the expanded Cargo cache share the hosted Linux filesystem.
@@ -385,7 +385,7 @@ jobs:
         if: inputs.nightly-app == ''
         continue-on-error: true
         timeout-minutes: 10
-        uses: storytold/craft-common-actions/actions/freebsd-cargo-cache@main
+        uses: davidmann4/craft-common-actions/actions/freebsd-cargo-cache@test/527-e2e
         with:
           target: ${{ matrix.arch == 'aarch64' && 'aarch64-unknown-freebsd' || '' }}
           configuration: ${{ toJSON(inputs) }}
@@ -642,7 +642,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         if: inputs.run-package-check && matrix.arch != 'aarch64'
-        uses: storytold/craft-common-actions/actions/freebsd-cargo-cache@main
+        uses: davidmann4/craft-common-actions/actions/freebsd-cargo-cache@test/527-e2e
         with:
           phase: package
           target: ${{ matrix.arch == 'aarch64' && 'aarch64-unknown-freebsd' || '' }}
@@ -999,7 +999,7 @@ jobs:
         if: github.event_name != 'pull_request' && github.event_name != 'pull_request_target' && !cancelled() && !(failure() && steps.cargo-cache.outcome != 'success') && steps.cargo-cache.outputs.key != '' && steps.cargo-cache.outputs.cache-hit != 'true'
         continue-on-error: true
         timeout-minutes: 15
-        uses: storytold/craft-common-actions/actions/freebsd-cargo-cache@main
+        uses: davidmann4/craft-common-actions/actions/freebsd-cargo-cache@test/527-e2e
         with:
           phase: save
           target: ${{ matrix.arch == 'aarch64' && 'aarch64-unknown-freebsd' || '' }}
